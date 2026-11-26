@@ -12,6 +12,13 @@ O QualiAr Rio Preto é um protótipo para consultar a qualidade do ar em São Jo
 - Previsão do IQAr para as próximas 24 horas, identificada como estimativa de modelo.
 - Horário das medições e aviso quando não há leitura disponível.
 
+## Como entender a tela
+
+1. Comece pelo IQAr: ele resume a qualidade do ar. Quanto maior o número, pior a qualidade; a palavra ao lado indica a faixa, como “Boa” ou “Moderada”.
+2. A indicação “o que mais influenciou” mostra qual poluente definiu a faixa do índice naquele momento.
+3. Nos cartões, o valor é a medição do poluente. A unidade e o horário aparecem junto; um traço indica que não havia leitura disponível.
+4. O gráfico mostra uma estimativa para as próximas 24 horas. É uma previsão do modelo, não uma medição da estação.
+
 ## Tecnologias
 
 - Python 3, com bibliotecas da instalação padrão, no servidor local.
