@@ -1,0 +1,157 @@
+:root {
+  color-scheme: light;
+  --ink: #102a32;
+  --muted: #63777a;
+  --paper: #f2f6f3;
+  --card: #ffffff;
+  --teal: #23ae98;
+  --mint: #c9f0e2;
+  --line: #e2ebe7;
+  font-family: Arial, Helvetica, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+a { color: #087765; }
+.topbar { height: 72px; padding: 0 max(22px, calc((100% - 1060px) / 2)); display: flex; align-items: center; justify-content: space-between; background: #fff; border-bottom: 1px solid #e7eeeb; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-size: 16px; letter-spacing: -.2px; }
+.brand b { font-weight: 700; }
+.brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px 11px 11px 4px; background: var(--ink); color: #baf1dd; font-weight: 700; font-size: 18px; }
+.refresh-button { border: 1px solid #dce8e4; background: #fff; border-radius: 999px; padding: 9px 14px; color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.refresh-button:hover { background: #eef8f4; }
+.refresh-button:disabled { opacity: .55; cursor: wait; }
+.refresh-button span:first-child { margin-right: 7px; font-size: 18px; vertical-align: -1px; }
+.page-shell { width: min(100% - 36px, 900px); margin: 38px auto 54px; }
+.intro { margin: 0 0 24px; }
+.eyebrow { color: #238b78; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; margin: 0 0 8px; }
+h1 { font-size: clamp(28px, 5vw, 38px); letter-spacing: -1.2px; margin: 0; }
+.location { margin: 9px 0 0; color: var(--muted); font-size: 14px; }
+.location span { color: #138b76; font-size: 17px; margin-right: 3px; }
+.status-message { min-height: 20px; margin: 0 0 11px; color: var(--muted); font-size: 12px; }
+.hero-card { min-height: 248px; position: relative; overflow: hidden; display: flex; justify-content: space-between; padding: 28px 34px 35px; border-radius: 20px; color: #fff; background: radial-gradient(circle at 85% 22%, rgba(66, 180, 149, .26), transparent 32%), linear-gradient(120deg, #102a32, #143e42); box-shadow: 0 16px 36px rgba(16, 42, 50, .12); }
+.hero-copy { position: relative; z-index: 1; }
+.card-kicker { margin: 2px 0 13px; color: #a5c6be; font-size: 10px; letter-spacing: 1.4px; font-weight: 700; }
+.hero-card h2 { margin: 0; display: flex; align-items: baseline; gap: 11px; font-size: clamp(48px, 9vw, 72px); line-height: 1; letter-spacing: -3px; }
+.aqi-scale { font-size: 11px; font-weight: 700; letter-spacing: .8px; color: #a9c8bf; }
+.aqi-label { margin: 12px 0 4px; font-size: 18px; font-weight: 700; }
+.band-code { margin: 0 0 4px; color: #a5c6be; font-size: 10px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; }
+.index-dominant { margin: 0 0 3px; color: #c2d7d0; font-size: 10px; }
+.updated-time { margin: 0; font-size: 12px; color: #b5cbc4; }
+.air-orbit { position: absolute; right: 44px; top: 28px; width: 118px; height: 118px; border: 1px solid rgba(166, 220, 202, .3); border-radius: 50%; display: grid; place-items: center; color: rgba(198, 240, 223, .88); font-weight: 700; letter-spacing: 3px; font-size: 14px; }
+.air-orbit:before, .air-orbit:after { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(166, 220, 202, .22); border-radius: 50%; }
+.air-orbit:after { inset: 27px; }
+.air-orbit i { position: absolute; width: 8px; height: 8px; right: 12px; top: 23px; border-radius: 50%; background: #b7eed9; box-shadow: 0 0 15px #7fe3c0; }
+.aqi-meter { position: absolute; left: 34px; right: 34px; bottom: 28px; height: 5px; background: linear-gradient(90deg, #42c99a 0 10%, #d5d45d 10% 20%, #efa252 20% 30%, #e87570 30% 50%, #8c566d 50% 100%); border-radius: 9px; }
+.aqi-meter span { position: absolute; left: 0; top: -4px; width: 13px; height: 13px; background: white; border: 3px solid #33c7a2; border-radius: 50%; transition: left .3s ease; }
+.meter-labels { position: absolute; bottom: 10px; left: 34px; right: 34px; height: 11px; color: #a8c5bc; font-size: 9px; }
+.meter-labels span { position: absolute; transform: translateX(-50%); }
+.meter-labels span:nth-child(1) { left: 0; transform: none; }
+.meter-labels span:nth-child(2) { left: 10%; }
+.meter-labels span:nth-child(3) { left: 20%; }
+.meter-labels span:nth-child(4) { left: 30%; }
+.meter-labels span:nth-child(5) { left: 50%; }
+.meter-labels span:nth-child(6) { right: 0; transform: none; }
+.aqi-legend { padding: 20px 22px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.aqi-legend .section-heading { margin-bottom: 8px; }
+.legend-intro, .legend-footnote, .unit-explainer, .chart-explainer { margin: 0 0 13px; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.aqi-legend-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.aqi-legend-item { min-height: 67px; display: flex; align-items: flex-start; gap: 9px; padding: 10px; border-radius: 11px; background: #f6f8f7; }
+.aqi-legend-item b { display: block; color: var(--ink); font-size: 10px; line-height: 1.35; }
+.aqi-legend-item small { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; line-height: 1.35; }
+.legend-swatch { flex: 0 0 10px; width: 10px; height: 10px; margin-top: 3px; border-radius: 50%; }
+.legend-swatch.good { background: #42c99a; }
+.legend-swatch.moderate { background: #d5d45d; }
+.legend-swatch.sensitive { background: #efa252; }
+.legend-swatch.unhealthy { background: #e87570; }
+.legend-swatch.very-unhealthy { background: #8c566d; }
+.legend-footnote { margin: 11px 0 0; font-size: 10px; }
+.section-block { margin-top: 31px; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.section-heading h2 { margin: 0; font-size: 21px; letter-spacing: -.5px; }
+.section-heading .eyebrow { margin-bottom: 5px; }
+.unit-note, .forecast-tag { color: var(--muted); font-size: 11px; padding-bottom: 2px; }
+.pollutant-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.metric-card { min-height: 205px; padding: 17px; background: var(--card); border: 1px solid var(--line); border-radius: 15px; box-shadow: 0 5px 17px rgba(25, 60, 54, .025); }
+.metric-symbol { width: 38px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: #edf8f3; color: #137e6d; font-weight: 700; font-size: 13px; }
+.metric-symbol.pm10 { background: #f1f3ff; color: #586dc0; }
+.metric-symbol.ozone { background: #fff5e8; color: #c47d2a; }
+.metric-symbol.no2 { background: #fceeed; color: #bb6253; }
+.metric-symbol.co { background: #edf2f4; color: #58707a; }
+.metric-symbol.so2 { background: #f6efff; color: #7955a2; }
+.metric-name { margin: 11px 0 7px; color: var(--muted); font-size: 11px; }
+.metric-value { display: flex; align-items: baseline; gap: 5px; margin: 0; font-size: 25px; font-weight: 700; letter-spacing: -.6px; }
+.metric-value small { font-size: 9px; color: #82918d; font-weight: 400; letter-spacing: 0; }
+.metric-help { margin: 8px 0 0; color: #63777a; font-size: 10px; line-height: 1.45; }
+.metric-time { margin: 9px 0 0; padding-top: 7px; border-top: 1px solid var(--line); color: #82918d; font-size: 9px; line-height: 1.4; }
+.unit-explainer { margin: 10px 0 0; }
+.method-card { padding: 20px 22px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.method-card h2 { margin: 0 0 9px; font-size: 20px; letter-spacing: -.4px; }
+.method-card p:not(.eyebrow) { margin: 0 0 9px; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.method-card p:last-child { margin-bottom: 0; color: var(--ink); font-weight: 700; }
+.forecast-card { padding: 20px 22px 19px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.forecast-card .section-heading { margin-bottom: 4px; }
+.chart-wrap { width: 100%; overflow: hidden; }
+#forecastChart { display: block; width: 100%; height: auto; min-height: 150px; overflow: visible; }
+.chart-grid { stroke: #e9f0ed; stroke-width: 1; }
+.chart-line { fill: none; stroke: #23ae98; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.chart-area { fill: url(#chartFill); }
+.chart-dot { fill: #fff; stroke: #23ae98; stroke-width: 2; }
+.chart-text { fill: #82918d; font: 11px Arial, sans-serif; }
+.chart-explainer { margin: 0 0 10px; }
+.forecast-list { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 4px; }
+.forecast-item { text-align: center; padding: 9px 5px; background: #f5f8f6; border-radius: 10px; }
+.forecast-item time { display: block; color: var(--muted); font-size: 10px; }
+.forecast-item b { display: block; margin-top: 4px; font-size: 14px; }
+.forecast-item small { display: block; margin-top: 1px; color: #82918d; font-size: 9px; }
+.data-note { display: flex; gap: 12px; margin-top: 21px; padding: 17px 18px; border: 1px solid #deebe5; border-radius: 14px; background: #e8f3ed; color: #405957; }
+.note-icon { flex: 0 0 22px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: #d1e9dd; color: #176f60; font-size: 13px; font-weight: 700; }
+.data-note p { margin: 0 0 6px; font-size: 11px; line-height: 1.5; }
+.data-note p:last-child { margin-bottom: 0; }
+.data-note b { color: var(--ink); font-size: 12px; }
+.app-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-top: 19px; color: #81918c; font-size: 10px; }
+.app-footer p { margin: 0; }
+.app-footer a { color: #4d746b; }
+.error-state { color: #a2493e; }
+@media (max-width: 680px) {
+  .topbar { height: 62px; padding: 0 18px; }
+  .page-shell { width: min(100% - 28px, 540px); margin-top: 27px; }
+  .hero-card { min-height: 232px; padding: 25px 22px 35px; }
+  .air-orbit { right: 22px; top: 32px; width: 84px; height: 84px; opacity: .8; }
+  .air-orbit:before { inset: 9px; }
+  .air-orbit:after { inset: 21px; }
+  .air-orbit i { right: 6px; top: 15px; }
+  .aqi-meter { left: 22px; right: 22px; }
+  .meter-labels { left: 22px; right: 22px; font-size: 8px; }
+  .pollutant-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .metric-card { min-height: 220px; padding: 14px; }
+  .forecast-card { padding: 17px 13px 14px; }
+  .aqi-legend { padding: 17px 13px; }
+  .aqi-legend-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .aqi-legend-item { min-height: 78px; padding: 8px; }
+  .aqi-legend-item b { font-size: 9px; }
+  .forecast-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .section-heading h2 { font-size: 19px; }
+  .section-heading { flex-wrap: wrap; }
+  .unit-note { font-size: 9px; }
+  .metric-card { min-width: 0; }
+  .data-note, .data-note p { min-width: 0; overflow-wrap: anywhere; }
+  .method-card { padding: 17px 14px; }
+}
+@media (max-width: 480px) {
+  .pollutant-grid { grid-template-columns: minmax(0, 1fr); }
+  .aqi-legend-grid { grid-template-columns: minmax(0, 1fr); }
+  .aqi-legend-item { min-height: 0; }
+  .section-heading { align-items: flex-start; }
+  .unit-note { flex: 1 1 100%; width: 100%; }
+  .forecast-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 390px) {
+  .refresh-button { padding: 8px 10px; }
+  .brand { font-size: 14px; }
+  .hero-card h2 { font-size: 54px; }
+  .air-orbit { right: 13px; width: 72px; height: 72px; }
+  .card-kicker { font-size: 9px; }
+  .aqi-label { font-size: 16px; }
+  .hero-card h2 { gap: 7px; }
+  .aqi-scale { font-size: 9px; }
+  .meter-labels { font-size: 8px; }
+}

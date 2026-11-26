@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a32">
+  <meta name="description" content="Medições da CETESB e estimativas de qualidade do ar em São José do Rio Preto, apresentadas pelo IQAr brasileiro.">
+  <title>QualiAr Rio Preto</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css?v=13">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="QualiAr Rio Preto, início">
+      <span class="brand-mark" aria-hidden="true">Q</span>
+      <span>QualiAr <b>Rio Preto</b></span>
+    </a>
+    <button id="refreshButton" class="refresh-button" type="button" aria-label="Atualizar dados">
+      <span aria-hidden="true">↻</span><span class="refresh-label">Atualizar</span>
+    </button>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro" aria-labelledby="pageTitle">
+      <p class="eyebrow">PAINEL AMBIENTAL URBANO</p>
+      <h1 id="pageTitle">Qualidade do ar</h1>
+      <p class="location"><span aria-hidden="true">⌖</span> São José do Rio Preto, SP</p>
+    </section>
+
+    <p id="statusMessage" class="status-message" role="status" aria-live="polite">Buscando dados atualizados…</p>
+
+    <section class="hero-card" aria-labelledby="aqiHeading">
+      <div class="hero-copy">
+        <p class="card-kicker">ÍNDICE DE QUALIDADE DO AR</p>
+        <h2 id="aqiHeading"><span id="aqiValue">—</span><span id="aqiScale" class="aqi-scale">IQAr BR</span></h2>
+        <p id="aqiLabel" class="aqi-label">Aguardando dados</p>
+        <p id="aqiBandCode" class="band-code">Faixa brasileira</p>
+        <p id="aqiDominant" class="index-dominant">O que mais influenciou: aguardando dados</p>
+        <p id="aqiTime" class="updated-time">Horário local do dado</p>
+      </div>
+      <div class="air-orbit" aria-hidden="true"><span>AR</span><i></i></div>
+      <div class="aqi-meter" aria-hidden="true"><span id="aqiMeterFill"></span></div>
+      <div class="meter-labels" aria-hidden="true"><span>0</span><span>40</span><span>80</span><span>120</span><span>200</span><span>400</span></div>
+    </section>
+
+    <section class="section-block aqi-legend" aria-labelledby="aqiLegendHeading">
+      <div class="section-heading">
+        <div><p class="eyebrow">LEGENDA BRASILEIRA</p><h2 id="aqiLegendHeading">Como ler o IQAr</h2></div>
+        <span class="forecast-tag">0 a 400 · sem unidade</span>
+      </div>
+      <p class="legend-intro">O IQAr resume os dados do ar em um número de 0 a 400. Quanto maior o número, pior a qualidade do ar. O app usa os dados disponíveis e mostra a faixa do poluente que teve o pior resultado.</p>
+      <div id="aqiLegendGrid" class="aqi-legend-grid"></div>
+      <p class="legend-footnote">O número do IQAr não é a quantidade de um poluente. Essa quantidade aparece nos cartões, junto da unidade e do horário.</p>
+    </section>
+
+    <section class="section-block" aria-labelledby="pollutantsHeading">
+      <div class="section-heading">
+        <div><p class="eyebrow">DADOS POR POLUENTE</p><h2 id="pollutantsHeading">Leituras da estação</h2></div>
+      <span class="unit-note">µg/m³ = microgramas por metro cúbico de ar · ppm = partes do gás por milhão de partes de ar</span>
+      </div>
+      <div id="pollutantGrid" class="pollutant-grid"></div>
+      <p id="unitExplainer" class="unit-explainer">Os dados serão apresentados junto com sua fonte e horário.</p>
+    </section>
+
+    <section class="section-block method-card" aria-labelledby="methodHeading">
+      <p class="eyebrow">CÁLCULO DO ÍNDICE</p>
+      <h2 id="methodHeading">O que determina o IQAr mostrado?</h2>
+      <p>Para calcular o índice, o app considera períodos diferentes: partículas e dióxido de enxofre usam a média de 24 horas; ozônio e monóxido de carbono usam a média de 8 horas; dióxido de nitrogênio usa a leitura de 1 hora. Entre os poluentes com dados suficientes, o pior resultado define a faixa geral.</p>
+      <p id="indexNote">Aguardando os dados dos poluentes.</p>
+    </section>
+
+    <section class="section-block forecast-card" aria-labelledby="forecastHeading">
+      <div class="section-heading">
+        <div><p class="eyebrow">PREVISÃO DO AR</p><h2 id="forecastHeading">Previsão do IQAr</h2></div>
+        <span class="forecast-tag">Próximas 24 horas</span>
+      </div>
+      <div class="chart-wrap">
+        <svg id="forecastChart" viewBox="0 0 720 190" role="img" aria-label="Gráfico horário da estimativa do IQAr brasileiro"></svg>
+      </div>
+      <p class="chart-explainer">Cada ponto é uma previsão para aquele horário. O eixo vertical mostra o índice (0 a 400) e o horizontal mostra a hora. Quanto mais alto o ponto, pior a faixa prevista.</p>
+      <div id="forecastList" class="forecast-list" aria-label="Estimativas do IQAr para as próximas horas"></div>
+    </section>
+
+    <aside class="data-note">
+      <span class="note-icon" aria-hidden="true">i</span>
+      <div>
+        <p><b>Origem, horário e limites dos dados</b></p>
+        <p id="dataNoteText">A tela separa as medições da estação da previsão feita por computador. Uma medição representa o local da estação; a previsão cobre uma área maior.</p>
+        <p>Dados medidos: <a href="https://servicos.cetesb.sp.gov.br/arcgis/rest/services/QUALAR/CETESB_QUALAR/MapServer" target="_blank" rel="noreferrer">estações da CETESB/QUALAR</a>. Consulta pública: <a href="https://monitorar.mma.gov.br/" target="_blank" rel="noreferrer">MonitorAr do Ministério do Meio Ambiente</a>.</p>
+      </div>
+    </aside>
+
+    <footer class="app-footer">
+      <p>Previsão feita por modelo: <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noreferrer">Open-Meteo</a>. Ela não é uma medição da estação.</p>
+      <p id="sourceMeta">Projeto acadêmico · APS 2026</p>
+    </footer>
+  </main>
+  <script src="/app.js?v=13" defer></script>
+</body>
+</html>
