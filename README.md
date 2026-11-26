@@ -1,37 +1,59 @@
 # QualiAr Rio Preto
 
-Protótipo web para consultar a qualidade do ar em São José do Rio Preto (SP). A tela reúne medições da estação da CETESB/QUALAR e calcula o IQAr pelas faixas brasileiras. Quando faltam medições, mostra uma previsão da Open-Meteo separada dos dados medidos.
+O QualiAr Rio Preto é um protótipo para consultar a qualidade do ar em São José do Rio Preto (SP). Ele reúne dados de uma estação de medição e apresenta uma previsão para as próximas horas em uma área separada.
 
-## Executar
+![Tela do QualiAr Rio Preto](docs/screenshots/tela-principal.png)
 
-É necessário ter Python 3 instalado. O projeto usa bibliotecas que já vêm com o Python, então não precisa instalar pacotes adicionais.
+## O que o aplicativo mostra
 
-Na pasta do projeto, execute:
+- Leituras disponíveis de PM₂.₅, PM₁₀, O₃, NO₂, CO e SO₂.
+- IQAr calculado pelas faixas brasileiras e uma legenda para entender cada faixa.
+- Indicação do poluente que mais influenciou o índice exibido.
+- Previsão do IQAr para as próximas 24 horas, identificada como estimativa de modelo.
+- Horário das medições e aviso quando não há leitura disponível.
+
+## Tecnologias
+
+- Python 3, com bibliotecas da instalação padrão, no servidor local.
+- HTML, CSS e JavaScript na interface.
+- Recursos de PWA, que permitem adicionar o app à tela inicial do celular pelo navegador.
+
+## Como executar
+
+Instale o Python 3. Na pasta do projeto, inicie o servidor:
 
 ```powershell
 python server.py
 ```
 
-Se o comando `python` não estiver configurado no Windows, tente `py server.py`. Depois, acesse [http://localhost:8000](http://localhost:8000).
+No Windows, se `python` não funcionar, tente `py server.py`. Depois, abra [http://localhost:8000](http://localhost:8000) no navegador.
 
-## Abrir em um celular
+### Abrir no celular
 
-O computador e o celular precisam estar na mesma rede Wi-Fi. No PowerShell, inicie o servidor assim:
+Para testar no celular, conecte o computador e o aparelho à mesma rede Wi-Fi. No PowerShell, inicie o servidor com:
 
 ```powershell
 $env:QUALIAR_HOST = "0.0.0.0"
 python server.py
 ```
 
-No celular, abra o endereço IP local do computador seguido de `:8000`. O firewall pode pedir autorização para a conexão.
+No navegador do celular, acesse o endereço IP local do computador seguido de `:8000`.
 
-## Fontes e limites
+## Dados e limites
 
 - As medições vêm da [CETESB/QUALAR](https://servicos.cetesb.sp.gov.br/arcgis/rest/services/QUALAR/CETESB_QUALAR/MapServer).
-- A previsão vem da [Open-Meteo](https://open-meteo.com/en/docs/air-quality-api); ela é uma estimativa de modelo, não uma medição da estação.
-- A medição representa o local da estação e não cada rua ou bairro. O aplicativo é um protótipo informativo.
+- A previsão vem da [Open-Meteo](https://open-meteo.com/en/docs/air-quality-api). Ela é calculada por modelo e não corresponde a uma medição da estação.
+- Os dados representam o local da estação e podem não refletir as condições de cada rua ou bairro.
+- Se uma fonte estiver indisponível ou não tiver leitura para um poluente, o aplicativo informa a ausência do dado.
 
-## Arquivos
+## Organização do projeto
 
 - `server.py`: servidor local e consulta às fontes de dados.
-- `app/`: interface, estilos, cálculo no navegador e arquivos para instalação.
+- `app/index.html`: estrutura da tela.
+- `app/styles.css`: aparência e adaptação a telas menores.
+- `app/app.js`: consulta, apresentação dos dados e cálculo do IQAr.
+- `app/manifest.webmanifest` e `app/service-worker.js`: recursos para instalação e funcionamento como PWA.
+
+## Sobre o projeto
+
+Projeto acadêmico em grupo, desenvolvido para a disciplina de Atividades Práticas Supervisionadas (APS) do curso de Ciência da Computação, em 2026.
